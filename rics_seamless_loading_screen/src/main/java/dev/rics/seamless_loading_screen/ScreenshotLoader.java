@@ -44,8 +44,6 @@ public final class ScreenshotLoader {
     private static final Logger LOGGER = LoggerFactory.getLogger("rics_seamless_loading_screen");
     private static final Pattern RESERVED_FILENAMES = Pattern.compile(".*\\.|(?:COM|CLOCK\\$|CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\\..*)?", Pattern.CASE_INSENSITIVE);
     public static final Identifier SCREENSHOT = Identifier.fromNamespaceAndPath(SeamlessLoadingScreen.MOD_ID, "screenshot");
-    private static final Component LOADING_CHUNKS = Component.translatable("rics_seamless_loading_screen.screen.loading_chunks");
-
     /** Mode of the world being joined or played; decides whether leaving takes a new screenshot. */
     public static DisplayMode displayMode = DisplayMode.ENABLED;
     /** Screenshot file of the current world, relative to the game directory. Null outside a world. */
@@ -233,11 +231,6 @@ public final class ScreenshotLoader {
         if (SeamlessConfig.get().enableScreenshotBlur && minecraft.gui.screen() == null) {
             graphics.nextStratum();
             graphics.blurBeforeThisStratum();
-        }
-        if (age < holdTicks) {
-            graphics.centeredText(minecraft.font, LOADING_CHUNKS, width / 2, 70, 0xffffffff);
-            String count = minecraft.levelExtractor.countRenderedSections() + "";
-            graphics.centeredText(minecraft.font, count, width / 2, 90, 0xffffffff);
         }
     }
 

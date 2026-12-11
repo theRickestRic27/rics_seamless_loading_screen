@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-11)
+
+Removed the loading terrain content (chunk map, "Loading terrain" text, progress bar) and the "Generating Chunks" text with the section count while the screenshot is shown; the screenshot is now shown alone. The vanilla loading screen is unchanged when there is no screenshot.
+New icon with a margin around the item (item x24).
+
 ## 0.1.0 (2026-12-10)
 
 First release of the fork of Seamless Loading Screen 2.2.1 by Minenash, ported to Minecraft 26.3 (Fabric Loader 0.20.1, Java 25).
