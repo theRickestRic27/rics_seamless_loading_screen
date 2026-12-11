@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.0 (2026-12-10)
+
+First release of the fork of Seamless Loading Screen 2.2.1 by Minenash, ported to Minecraft 26.3 (Fabric Loader 0.20.1, Java 25).
+
+All features of the original: screenshot on leaving (pause menu, window close, kick), shown behind the joining screens and faded out over the world, per-server mode in Edit Server, blacklist, blur, tint, sound, capture resolution, archive, world icon, folder per account.
+New config screen in the workspace style (YACL dropped); key binding unbound by default; Mod Menu entry.
+Fixed: doubled screenshot path (the old path is still read), "Default for servers" had no effect, singleplayer after a disabled server stayed disabled, fade counted frames, the wait time was not honored.
+Leaving waits only for the GPU copy; the PNG is written in the background.
+Dropped: NeoForge build, Bedrockify compatibility.

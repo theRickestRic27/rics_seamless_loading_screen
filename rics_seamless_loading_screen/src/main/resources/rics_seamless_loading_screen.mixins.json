@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "dev.rics.seamless_loading_screen.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ClientCommonPacketListenerImplMixin",
+    "ConnectScreenMixin",
+    "GameRendererMixin",
+    "GuiMixin",
+    "LevelLoadingScreenMixin",
+    "ManageServerScreenMixin",
+    "MinecraftMixin",
+    "MouseHandlerMixin",
+    "OptionsMixin",
+    "ScreenMixin",
+    "ServerDataMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

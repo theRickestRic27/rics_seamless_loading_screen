@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "rics_seamless_testagent",
+  "name": "Seamless Loading Screen Test Agent",
+  "version": "0.1.0",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.rics.seamless_testagent.Agent"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "26.3", "fabric-api": "*" }
+}

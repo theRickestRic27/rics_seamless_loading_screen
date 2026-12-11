@@ -1,0 +1,32 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+}
+
+group = 'dev.rics.seamless_loading_screen'
+version = '0.1.0-fabric-26.3'
+
+base {
+    archivesName = 'rics-seamless-loading-screen'
+}
+
+repositories {
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.169.0+26.3'
+    // Mod Menu is optional at runtime; it is only needed to open the config screen from the mod list.
+    compileOnly 'com.terraformersmc:modmenu:21.0.3'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_rics_seamless_loading_screen" }
+    }
+}

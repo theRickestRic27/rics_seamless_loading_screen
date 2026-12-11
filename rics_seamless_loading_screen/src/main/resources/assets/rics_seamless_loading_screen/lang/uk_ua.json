@@ -1,0 +1,8 @@
+{
+  "rics_seamless_loading_screen.screen.loading_chunks": "Генерація Чанків",
+  "rics_seamless_loading_screen.displayMode": "Безшовний Екран",
+  "rics_seamless_loading_screen.displayMode.enabled": "Увімкнено",
+  "rics_seamless_loading_screen.displayMode.freeze": "Користувацький / Заморожений",
+  "rics_seamless_loading_screen.displayMode.disabled": "Вимкнено",
+  "key.rics_seamless_loading_screen.config": "Конфігурація Seamless Loading Screen"
+}

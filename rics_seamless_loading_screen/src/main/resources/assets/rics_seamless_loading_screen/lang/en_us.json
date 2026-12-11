@@ -1,0 +1,8 @@
+{
+  "rics_seamless_loading_screen.screen.loading_chunks": "Generating Chunks",
+  "rics_seamless_loading_screen.displayMode": "Seamless Screen",
+  "rics_seamless_loading_screen.displayMode.enabled": "Enabled",
+  "rics_seamless_loading_screen.displayMode.freeze": "Custom / Freeze",
+  "rics_seamless_loading_screen.displayMode.disabled": "Disabled",
+  "key.rics_seamless_loading_screen.config": "Seamless Loading Screen config"
+}

@@ -1,0 +1,32 @@
+# Gradle build outputs and caches
+.gradle/
+build/
+out/
+.stage-*/
+
+# Minecraft and Fabric run directories
+run/
+runs/
+
+# Secrets and local paths
+.env
+.env.*
+*.pem
+*.jks
+*.keystore
+server.local.json
+test-env/jdk-path.txt
+
+# Logs, jars and zips (jars live in releases/, zips in releases/sources/)
+logs/
+*.log
+*.log.gz
+*.jar
+!rics_seamless_loading_screen/gradle/wrapper/gradle-wrapper.jar
+*.zip
+
+# Test runtime data
+test-env/server/
+test-env/client/
+test-env/logs/
+test-env/agent-build/
