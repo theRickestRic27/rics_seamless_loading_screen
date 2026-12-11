@@ -7,13 +7,12 @@ import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.DyeColor;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 
-/** Client configuration screen opened from Mod Menu or the (unbound) key. 17 rows, so the rows scroll inside the panel. */
+/** Client configuration screen opened from Mod Menu or the (unbound) key. */
 final class SeamlessConfigScreen extends Screen {
     private static final int PANEL_WIDTH = 260;
     private static final int ROW = 26;
@@ -23,9 +22,9 @@ final class SeamlessConfigScreen extends Screen {
 
     private final Screen parent;
     private final List<Row> rows = new ArrayList<>();
-    private EditBox timeBox, fadeBox, soundBox, volumeBox, pitchBox, blurBox, tintColorBox, tintStrengthBox, blacklistBox;
-    private CycleButton<Boolean> cameraButton, soundButton, blurButton, archiveButton, iconButton, userButton;
-    private CycleButton<SeamlessConfig.Resolution> resolutionButton;
+    private EditBox timeBox, fadeBox;
+    private CycleButton<Boolean> cameraButton, loadingBarButton, archiveButton, iconButton, userButton;
+    private CycleButton<DyeColor> barColorButton;
     private CycleButton<DisplayMode> serverModeButton;
     private int left;
     private int top;
@@ -45,31 +44,24 @@ final class SeamlessConfigScreen extends Screen {
     protected void init() {
         SeamlessConfig c = SeamlessConfig.get();
         rows.clear();
-        visibleRows = Math.clamp((height - 16 - 28 - 50) / ROW, 3, 17);
+        visibleRows = Math.clamp((height - 16 - 28 - 50) / ROW, 3, 9);
         left = (width - PANEL_WIDTH) / 2;
         top = Math.max(8, (height - contentHeight()) / 2);
 
         timeBox = number("Wait before the fade (ticks)", 4, c.time);
         fadeBox = number("Fade duration (ticks)", 4, c.fade);
         cameraButton = toggle("Lock camera while fading", c.disableCamera);
-        soundButton = toggle("Play a sound when the fade starts", c.playSoundEffect);
-        soundBox = text("Sound id", 128, c.soundEffect);
-        volumeBox = number("Sound volume (%)", 4, Math.round(c.soundVolume * 100));
-        pitchBox = number("Sound pitch (%)", 4, Math.round(c.soundPitch * 100));
-        blurButton = toggle("Blur the screenshot", c.enableScreenshotBlur);
-        blurBox = number("Blur strength (1 to 10)", 2, c.screenshotBlurStrength);
-        tintColorBox = box("Tint color (#rrggbb)", 70, 7, String.format(Locale.ROOT, "#%06x", c.tintColor));
-        tintStrengthBox = number("Tint strength (%)", 3, c.tintStrength);
-        resolutionButton = add("Capture resolution", CycleButton.<SeamlessConfig.Resolution>builder(r -> Component.literal(r.label), c.resolution)
-                .withValues(SeamlessConfig.Resolution.values()).displayOnlyValue()
-                .create(0, 0, 70, 18, Component.literal("Capture resolution")));
+        loadingBarButton = toggle("Show loading progress bar", c.showLoadingBar);
+        barColorButton = add("Progress bar color", CycleButton.<DyeColor>builder(
+                        dye -> Component.literal(dye.getName().replace('_', ' ')), c.loadingBarColor)
+                .withValues(DyeColor.values()).displayOnlyValue()
+                .create(0, 0, 100, 18, Component.literal("Progress bar color")));
         archiveButton = toggle("Keep old screenshots (archive)", c.archiveScreenshots);
         iconButton = toggle("Update the world icon", c.updateWorldIcon);
         userButton = toggle("One folder per account", c.saveScreenshotsByUsername);
         serverModeButton = add("Default for servers", CycleButton.builder(DisplayMode::label, c.defaultServerMode)
                 .withValues(DisplayMode.values()).displayOnlyValue()
                 .create(0, 0, 100, 18, Component.literal("Default for servers")));
-        blacklistBox = text("Blocked servers", 1024, String.join(", ", c.blacklistedAddresses));
 
         scroll = Math.clamp(scroll, 0, maxScroll());
         layoutRows();
@@ -92,10 +84,6 @@ final class SeamlessConfigScreen extends Screen {
         box.setMaxLength(maxLength);
         box.setValue(value);
         return add(label, box);
-    }
-
-    private EditBox text(String label, int maxLength, String value) {
-        return box(label, 130, maxLength, value);
     }
 
     private EditBox number(String label, int maxLength, int value) {
@@ -142,20 +130,12 @@ final class SeamlessConfigScreen extends Screen {
         timeBox.setValue(Integer.toString(d.time));
         fadeBox.setValue(Integer.toString(d.fade));
         cameraButton.setValue(d.disableCamera);
-        soundButton.setValue(d.playSoundEffect);
-        soundBox.setValue(d.soundEffect);
-        volumeBox.setValue(Integer.toString(Math.round(d.soundVolume * 100)));
-        pitchBox.setValue(Integer.toString(Math.round(d.soundPitch * 100)));
-        blurButton.setValue(d.enableScreenshotBlur);
-        blurBox.setValue(Integer.toString(d.screenshotBlurStrength));
-        tintColorBox.setValue(String.format(Locale.ROOT, "#%06x", d.tintColor));
-        tintStrengthBox.setValue(Integer.toString(d.tintStrength));
-        resolutionButton.setValue(d.resolution);
+        loadingBarButton.setValue(d.showLoadingBar);
+        barColorButton.setValue(d.loadingBarColor);
         archiveButton.setValue(d.archiveScreenshots);
         iconButton.setValue(d.updateWorldIcon);
         userButton.setValue(d.saveScreenshotsByUsername);
         serverModeButton.setValue(d.defaultServerMode);
-        blacklistBox.setValue(String.join(", ", d.blacklistedAddresses));
     }
 
     private static int parse(EditBox box, int fallback) {
@@ -172,21 +152,14 @@ final class SeamlessConfigScreen extends Screen {
         c.time = Math.clamp(parse(timeBox, old.time), 0, SeamlessConfig.MAX_TICKS);
         c.fade = Math.clamp(parse(fadeBox, old.fade), 0, SeamlessConfig.MAX_TICKS);
         c.disableCamera = cameraButton.getValue();
-        c.playSoundEffect = soundButton.getValue();
-        c.soundEffect = soundBox.getValue().isBlank() ? old.soundEffect : soundBox.getValue().trim();
-        c.soundVolume = Math.clamp(parse(volumeBox, Math.round(old.soundVolume * 100)), 0, 1000) / 100f;
-        c.soundPitch = Math.clamp(parse(pitchBox, Math.round(old.soundPitch * 100)), 0, 1000) / 100f;
-        c.enableScreenshotBlur = blurButton.getValue();
-        c.screenshotBlurStrength = Math.clamp(parse(blurBox, old.screenshotBlurStrength), SeamlessConfig.MIN_BLUR, SeamlessConfig.MAX_BLUR);
-        c.tintColor = SeamlessConfig.parseColor(tintColorBox.getValue(), old.tintColor);
-        c.tintStrength = Math.clamp(parse(tintStrengthBox, old.tintStrength), 0, 100);
-        c.resolution = resolutionButton.getValue();
+        c.showLoadingBar = loadingBarButton.getValue();
+        c.loadingBarColor = barColorButton.getValue();
         c.archiveScreenshots = archiveButton.getValue();
         c.updateWorldIcon = iconButton.getValue();
         c.saveScreenshotsByUsername = userButton.getValue();
         c.defaultServerMode = serverModeButton.getValue();
-        c.blacklistedAddresses = new ArrayList<>(Arrays.stream(blacklistBox.getValue().split(","))
-                .map(String::trim).filter(s -> !s.isEmpty()).toList());
+        // Keep locked fields and unused blacklist from the previous config (not edited here).
+        c.blacklistedAddresses = new ArrayList<>(old.blacklistedAddresses);
         SeamlessConfig.set(c);
         SeamlessConfig.save();
         onClose();
@@ -202,7 +175,6 @@ final class SeamlessConfigScreen extends Screen {
         return false;
     }
 
-    /** Dark bevelled panel behind the widgets so the text stays readable over any background. */
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         super.extractBackground(g, mouseX, mouseY, delta);
@@ -232,13 +204,13 @@ final class SeamlessConfigScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         super.extractRenderState(g, mouseX, mouseY, delta);
         g.text(font, "Ric's Seamless Loading Screen configuration", left, top, 0xffffdf77, false);
-        g.text(font, "20 ticks = 1 second. Scroll for more.", left, top + 12, GREY, false);
+        g.text(font, "20 ticks = 1 second.", left, top + 12, GREY, false);
         for (int i = 0; i < visibleRows && scroll + i < rows.size(); i++) {
             Row row = rows.get(scroll + i);
             g.text(font, row.label(), left, top + 33 + i * ROW, 0xffffffff, false);
         }
         int notes = top + 28 + visibleRows * ROW + 2;
         g.text(font, "In config/rics_seamless_loading_screen.json", left, notes, GREY, false);
-        g.text(font, "Servers: comma list. Per server: Edit Server.", left, notes + 11, GREY, false);
+        g.text(font, "Per server mode: Edit Server.", left, notes + 11, GREY, false);
     }
 }

@@ -89,13 +89,12 @@ public final class ScreenshotLoader {
 
     public static DisplayMode effectiveMode(ServerAddress address, ServerData data) {
         SeamlessConfig config = SeamlessConfig.get();
-        for (String blocked : config.blacklistedAddresses) {
-            if (matches(blocked, address, data)) return DisplayMode.DISABLED;
-        }
+        // blacklistedAddresses is kept in the config for compatibility but is not applied.
         DisplayMode stored = data instanceof ServerDataExtension ext ? ext.rics_seamless$getDisplayMode() : null;
         return stored != null ? stored : config.defaultServerMode;
     }
 
+    @SuppressWarnings("unused")
     private static boolean matches(String blocked, ServerAddress address, ServerData data) {
         String b = blocked.trim().toLowerCase(Locale.ROOT);
         if (b.isEmpty()) return false;

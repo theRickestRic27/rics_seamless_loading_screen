@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (2026-12-11)
+
+Raid-style loading progress bar (notched boss bar) while the screenshot is shown; color is one of the 16 dye colors (default red); on/off in the config (`showLoadingBar`, `loadingBarColor`).
+Config screen no longer shows sound, blur, tint, capture resolution or blocked servers; those stay at their built-in defaults, and the blacklist is not applied (code kept).
+Version bump is MINOR: new player-facing options.
+
 ## 0.1.1 (2026-12-11)
 
 Removed the loading terrain content (chunk map, "Loading terrain" text, progress bar) and the "Generating Chunks" text with the section count while the screenshot is shown; the screenshot is now shown alone. The vanilla loading screen is unchanged when there is no screenshot.

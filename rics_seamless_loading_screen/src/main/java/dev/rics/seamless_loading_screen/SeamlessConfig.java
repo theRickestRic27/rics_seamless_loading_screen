@@ -7,6 +7,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.world.item.DyeColor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -43,10 +44,6 @@ public final class SeamlessConfig {
             this.label = label;
         }
 
-        public Resolution next() {
-            return values()[(ordinal() + 1) % values().length];
-        }
-
         static Resolution parse(String value, Resolution fallback) {
             if (value == null) return fallback;
             String v = value.trim().toUpperCase(Locale.ROOT);
@@ -57,10 +54,13 @@ public final class SeamlessConfig {
         }
     }
 
-    // Display
+    // Display (player-configurable)
     public int time = 80;
     public int fade = 20;
     public boolean disableCamera = true;
+    public boolean showLoadingBar = true;
+    public DyeColor loadingBarColor = DyeColor.RED;
+    // Locked to defaults for players (fields kept so old JSON still loads; clamp forces these)
     public boolean playSoundEffect = false;
     public String soundEffect = "minecraft:ui.toast.out";
     public float soundVolume = 1f;
@@ -69,12 +69,12 @@ public final class SeamlessConfig {
     public int screenshotBlurStrength = 5;
     public int tintColor = 0x212121;
     public int tintStrength = 30;
-    // Capturing
     public Resolution resolution = Resolution.NORMAL;
+    // Capturing
     public boolean archiveScreenshots = false;
     public boolean updateWorldIcon = false;
     public boolean saveScreenshotsByUsername = false;
-    // Servers
+    // Servers (blacklist field kept but unused by gameplay)
     public DisplayMode defaultServerMode = DisplayMode.ENABLED;
     public List<String> blacklistedAddresses = new ArrayList<>(List.of("play.wynncraft.com"));
 
@@ -104,13 +104,17 @@ public final class SeamlessConfig {
     void clamp() {
         time = Math.clamp(time, 0, MAX_TICKS);
         fade = Math.clamp(fade, 0, MAX_TICKS);
-        soundVolume = Math.clamp(soundVolume, 0f, MAX_SOUND);
-        soundPitch = Math.clamp(soundPitch, 0f, MAX_SOUND);
-        screenshotBlurStrength = Math.clamp(screenshotBlurStrength, MIN_BLUR, MAX_BLUR);
-        tintColor &= 0xFFFFFF;
-        tintStrength = Math.clamp(tintStrength, 0, 100);
-        if (soundEffect == null || soundEffect.isBlank()) soundEffect = "minecraft:ui.toast.out";
-        if (resolution == null) resolution = Resolution.NORMAL;
+        if (loadingBarColor == null) loadingBarColor = DyeColor.RED;
+        // Always use the built-in defaults for options no longer shown to the player.
+        playSoundEffect = false;
+        soundEffect = "minecraft:ui.toast.out";
+        soundVolume = 1f;
+        soundPitch = 1f;
+        enableScreenshotBlur = false;
+        screenshotBlurStrength = 5;
+        tintColor = 0x212121;
+        tintStrength = 30;
+        resolution = Resolution.NORMAL;
         if (defaultServerMode == null) defaultServerMode = DisplayMode.ENABLED;
         if (blacklistedAddresses == null) blacklistedAddresses = new ArrayList<>();
         blacklistedAddresses.removeIf(s -> s == null || s.isBlank());
@@ -144,6 +148,8 @@ public final class SeamlessConfig {
         o.addProperty("time", time);
         o.addProperty("fade", fade);
         o.addProperty("disableCamera", disableCamera);
+        o.addProperty("showLoadingBar", showLoadingBar);
+        o.addProperty("loadingBarColor", loadingBarColor.getSerializedName());
         o.addProperty("playSoundEffect", playSoundEffect);
         o.addProperty("soundEffect", soundEffect);
         o.addProperty("soundVolume", soundVolume);
@@ -168,6 +174,8 @@ public final class SeamlessConfig {
         c.time = getInt(o, "time", c.time);
         c.fade = getInt(o, "fade", c.fade);
         c.disableCamera = getBool(o, "disableCamera", c.disableCamera);
+        c.showLoadingBar = getBool(o, "showLoadingBar", c.showLoadingBar);
+        c.loadingBarColor = parseDye(getString(o, "loadingBarColor", null), c.loadingBarColor);
         c.playSoundEffect = getBool(o, "playSoundEffect", c.playSoundEffect);
         c.soundEffect = getString(o, "soundEffect", c.soundEffect);
         c.soundVolume = getFloat(o, "soundVolume", c.soundVolume);
@@ -189,6 +197,12 @@ public final class SeamlessConfig {
         }
         c.clamp();
         return c;
+    }
+
+    static DyeColor parseDye(String value, DyeColor fallback) {
+        if (value == null || value.isBlank()) return fallback;
+        DyeColor color = DyeColor.byName(value.trim().toLowerCase(Locale.ROOT), null);
+        return color != null ? color : fallback;
     }
 
     /** Accepts "#rrggbb", "rrggbb" or a decimal number; anything else keeps the fallback. */
