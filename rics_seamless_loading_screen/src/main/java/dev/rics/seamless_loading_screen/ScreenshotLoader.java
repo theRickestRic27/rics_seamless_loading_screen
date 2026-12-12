@@ -233,15 +233,19 @@ public final class ScreenshotLoader {
         }
     }
 
+    /** Cover the GUI: scale to fill width and height, crop overflow (no grey side bars). */
     private static void draw(GuiGraphicsExtractor graphics, int width, int height, float alpha) {
         int w = (int) Math.round(imageRatio * height);
-        int x = (width - w) / 2;
-        if (x > 0) {
-            int side = ARGB.color(Math.round(255 * alpha), 0x404040);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, Screen.MENU_BACKGROUND, 0, 0, 0f, 0f, x, height, 32, 32, side);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, Screen.MENU_BACKGROUND, x + w, 0, 0f, 0f, width - x - w, height, 32, 32, side);
+        int h = height;
+        if (w < width) {
+            w = width;
+            h = Math.max(1, (int) Math.round(width / imageRatio));
         }
-        graphics.blit(RenderPipelines.GUI_TEXTURED, SCREENSHOT, x, 0, 0f, 0f, w, height, w, height, w, height, ARGB.white(alpha));
+        int x = (width - w) / 2;
+        int y = (height - h) / 2;
+        graphics.enableScissor(0, 0, width, height);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, SCREENSHOT, x, y, 0f, 0f, w, h, w, h, w, h, ARGB.white(alpha));
+        graphics.disableScissor();
         SeamlessConfig config = SeamlessConfig.get();
         int tintAlpha = Math.round(255 * config.tintStrength / 100f * alpha);
         if (tintAlpha > 0) graphics.fill(0, 0, width, height, ARGB.color(tintAlpha, config.tintColor));

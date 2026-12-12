@@ -69,7 +69,8 @@ public final class SeamlessConfig {
     public int screenshotBlurStrength = 5;
     public int tintColor = 0x212121;
     public int tintStrength = 30;
-    public Resolution resolution = Resolution.NORMAL;
+    /** Locked to native window size so ultrawide (and any aspect) captures the full view. */
+    public Resolution resolution = Resolution.NATIVE;
     // Capturing
     public boolean archiveScreenshots = false;
     public boolean updateWorldIcon = false;
@@ -114,7 +115,7 @@ public final class SeamlessConfig {
         screenshotBlurStrength = 5;
         tintColor = 0x212121;
         tintStrength = 30;
-        resolution = Resolution.NORMAL;
+        resolution = Resolution.NATIVE;
         if (defaultServerMode == null) defaultServerMode = DisplayMode.ENABLED;
         if (blacklistedAddresses == null) blacklistedAddresses = new ArrayList<>();
         blacklistedAddresses.removeIf(s -> s == null || s.isBlank());

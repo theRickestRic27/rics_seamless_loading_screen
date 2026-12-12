@@ -1,8 +1,12 @@
 # Changelog
 
+## 0.2.3 (2026-12-11)
+
+Leave screenshots use the current window size (ultrawide keeps the full view). Drawing covers the whole screen (crop, no grey bars). Config key uses SDL Keypad 4 scancode 92 (26.3 is SDL, not GLFW 324); a previously saved unbound key is reset to Keypad 4 on first tick.
+
 ## 0.2.2 (2026-12-11)
 
-Config open keybind defaults to numpad 4 (`KP_4`). Category is Ric's Seamless Loading Screen (not Miscellaneous). Label: Open Ric's Seamless Loading Screen config.
+Config open keybind defaults to numpad 4. Category is Ric's Seamless Loading Screen (not Miscellaneous). Label: Open Ric's Seamless Loading Screen config. (0.2.2 used GLFW code 324 by mistake; fixed in 0.2.3.)
 
 ## 0.2.1 (2026-12-11)
 
