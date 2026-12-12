@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-12-12)
+
+Fix: ConnectScreen mixin no longer injects into missing `keyPressed` (broke multiplayer Join). Esc abort lives on `Screen.keyPressed` with a ConnectScreen check. Uses Common Lib `ProgressBar` (`depends` ≥1.1.0); local `LoadingProgressBar` removed.
+
 ## 0.3.0 (2026-12-12)
 
 Multiplayer connect with a seamless screenshot: hide Logging in / status and Cancel; show raid bar at 0% (when the bar is on) with "Press Esc to cancel" above; Esc aborts like Cancel. Info text still shows when the loading bar is off. Local `LoadingProgressBar` mutable API ready to swap for Common Lib ProgressBar later.

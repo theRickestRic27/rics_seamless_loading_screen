@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "rics_seamless_loading_screen",
   "name": "Ric's Seamless Loading Screen",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Takes a screenshot of the game when you leave a world or server, and shows it while you load back in, then fades it out over the world (fork of Seamless Loading Screen by Minenash, vibe coded)",
   "authors": [
     "Minenash"
@@ -33,7 +33,7 @@
     "fabricloader": ">=0.20.1",
     "fabric-api": "*",
     "java": ">=25",
-    "rics_common_lib": ">=0.1.0"
+    "rics_common_lib": ">=1.1.0"
   },
   "suggests": {
     "modmenu": "*"

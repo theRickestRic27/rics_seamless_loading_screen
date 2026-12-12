@@ -1,7 +1,7 @@
 package dev.rics.seamless_loading_screen.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import dev.rics.seamless_loading_screen.LoadingProgressBar;
+import dev.rics.common_lib.ui.ProgressBar;
 import dev.rics.seamless_loading_screen.ScreenshotLoader;
 import dev.rics.seamless_loading_screen.SeamlessConfig;
 import net.minecraft.client.gui.Font;
@@ -54,6 +54,6 @@ abstract class LevelLoadingScreenMixin {
         if (!ScreenshotLoader.replacesBackground()) return;
         SeamlessConfig config = SeamlessConfig.get();
         if (!config.showLoadingBar) return;
-        LoadingProgressBar.draw(graphics, graphics.guiWidth(), graphics.guiHeight(), smoothedProgress, config.loadingBarColor);
+        ProgressBar.draw(graphics, graphics.guiWidth(), graphics.guiHeight(), smoothedProgress, config.loadingBarColor);
     }
 }
