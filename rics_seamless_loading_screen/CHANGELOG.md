@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (2026-12-12)
+
+Config panel height about 80 % of the screen (notes and Save at the bottom). Own Mod Menu entrypoint restored so Configure opens again (Common Lib provided factories alone did not).
+
 ## 0.2.4 (2026-12-11)
 
 Depends on Ric's Common Lib `>=0.1.0`. Config open key and Mod Menu factory use `ConfigKeybinds`; config panel uses shared `ConfigPanelLayout` (autosize). Own `SeamlessModMenu` removed.

@@ -100,12 +100,8 @@ final class SeamlessConfigScreen extends Screen {
         String note2 = "Per server mode: Edit Server.";
         String hint = "20 ticks = 1 second.";
 
-        // First pass: how many rows fit, then grow notes into the bevel.
-        metrics = ConfigPanelLayout.layout(width, height, preferredW, 200);
-        contentW = metrics.contentW();
-        int chrome = 28 + 12 + ConfigPanelLayout.noteHeight(3) + 8 + ConfigPanelLayout.BUTTON_HEIGHT + 8;
-        visibleRows = Math.clamp((metrics.contentH() - chrome) / ROW, 3, 9);
-        int preferredH = 28 + 12 + visibleRows * ROW + 4 + ConfigPanelLayout.noteHeight(3) + 8 + ConfigPanelLayout.BUTTON_HEIGHT;
+        // Target ~80 % of the screen height; notes and Save row sit at the bottom of the panel.
+        int preferredH = Math.max(200, (int) Math.floor(height * 0.80) - 2 * ConfigPanelLayout.PANEL_PAD_Y);
         metrics = ConfigPanelLayout.layout(width, height, preferredW, preferredH);
         left = metrics.left();
         top = metrics.top();
@@ -114,11 +110,10 @@ final class SeamlessConfigScreen extends Screen {
         noteLines.addAll(ConfigPanelLayout.wrap(font, hint, contentW));
         noteLines.addAll(ConfigPanelLayout.wrap(font, note1, contentW));
         noteLines.addAll(ConfigPanelLayout.wrap(font, note2, contentW));
-        preferredH = 28 + visibleRows * ROW + 4 + ConfigPanelLayout.noteHeight(noteLines.size()) + 8 + ConfigPanelLayout.BUTTON_HEIGHT;
-        metrics = ConfigPanelLayout.layout(width, height, preferredW, preferredH);
-        left = metrics.left();
-        top = metrics.top();
-        contentW = metrics.contentW();
+        buttonsY = top + metrics.contentH() - ConfigPanelLayout.BUTTON_HEIGHT;
+        noteY = buttonsY - ConfigPanelLayout.noteHeight(noteLines.size()) - 6;
+        int listBottom = noteY - 4;
+        visibleRows = Math.clamp((listBottom - (top + 28)) / ROW, 3, Math.max(3, ROW_LABELS.size()));
 
         timeBox = number("Wait before the fade (ticks)", 4, c.time);
         fadeBox = number("Fade duration (ticks)", 4, c.fade);
@@ -137,9 +132,6 @@ final class SeamlessConfigScreen extends Screen {
 
         scroll = Math.clamp(scroll, 0, maxScroll());
         layoutRows();
-
-        noteY = top + 28 + visibleRows * ROW + 4;
-        buttonsY = noteY + ConfigPanelLayout.noteHeight(noteLines.size()) + 6;
         int x = left;
         addRenderableWidget(Button.builder(Component.literal("Save"), b -> save())
                 .bounds(x, buttonsY, saveW, ConfigPanelLayout.BUTTON_HEIGHT).build());
