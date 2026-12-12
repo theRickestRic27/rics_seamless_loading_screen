@@ -6,17 +6,25 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Client configuration screen opened from Mod Menu or the (unbound) key. */
+/**
+ * Client configuration screen opened from Mod Menu or the (unbound) key.
+ * Progress bar color follows the notebook Tags Config pattern: one button that expands to the 16 dyes
+ * ({@code gui-design-guidance.mdc} R2).
+ */
 final class SeamlessConfigScreen extends Screen {
     private static final int PANEL_WIDTH = 260;
     private static final int ROW = 26;
     private static final int GREY = 0xff9a9da5;
+    private static final int SWATCH_ROWS = 2;
+    private static final int SWATCH_COLS = 8;
+    private static final int SWATCH_ROW_H = 17;
 
     private record Row(String label, AbstractWidget widget) {}
 
@@ -24,8 +32,10 @@ final class SeamlessConfigScreen extends Screen {
     private final List<Row> rows = new ArrayList<>();
     private EditBox timeBox, fadeBox;
     private CycleButton<Boolean> cameraButton, loadingBarButton, archiveButton, iconButton, userButton;
-    private CycleButton<DyeColor> barColorButton;
     private CycleButton<DisplayMode> serverModeButton;
+    private Button colorButton;
+    private DyeColor loadingBarColor = DyeColor.RED;
+    private boolean colorOpen;
     private int left;
     private int top;
     private int visibleRows;
@@ -40,9 +50,31 @@ final class SeamlessConfigScreen extends Screen {
         return 28 + visibleRows * ROW + 50;
     }
 
+    private String colorLabel() {
+        String name = loadingBarColor.getName().replace('_', ' ');
+        return name + (colorOpen ? " \u25b4" : " \u25be");
+    }
+
+    private int swatchCell() {
+        return PANEL_WIDTH / SWATCH_COLS;
+    }
+
+    private int swatchHeight() {
+        return SWATCH_ROWS * SWATCH_ROW_H;
+    }
+
+    /** Prefer opening upward so the grid sits over the panel, not over Save / Defaults / Cancel. */
+    private int swatchTop() {
+        int above = colorButton.getY() - 2 - swatchHeight();
+        if (above >= top + 28) return above;
+        return colorButton.getY() + colorButton.getHeight() + 2;
+    }
+
     @Override
     protected void init() {
         SeamlessConfig c = SeamlessConfig.get();
+        loadingBarColor = c.loadingBarColor;
+        colorOpen = false;
         rows.clear();
         visibleRows = Math.clamp((height - 16 - 28 - 50) / ROW, 3, 9);
         left = (width - PANEL_WIDTH) / 2;
@@ -52,10 +84,10 @@ final class SeamlessConfigScreen extends Screen {
         fadeBox = number("Fade duration (ticks)", 4, c.fade);
         cameraButton = toggle("Lock camera while fading", c.disableCamera);
         loadingBarButton = toggle("Show loading progress bar", c.showLoadingBar);
-        barColorButton = add("Progress bar color", CycleButton.<DyeColor>builder(
-                        dye -> Component.literal(dye.getName().replace('_', ' ')), c.loadingBarColor)
-                .withValues(DyeColor.values()).displayOnlyValue()
-                .create(0, 0, 100, 18, Component.literal("Progress bar color")));
+        colorButton = add("Progress bar color", Button.builder(Component.literal(colorLabel()), b -> {
+            colorOpen = !colorOpen;
+            colorButton.setMessage(Component.literal(colorLabel()));
+        }).bounds(0, 0, 100, 18).build());
         archiveButton = toggle("Keep old screenshots (archive)", c.archiveScreenshots);
         iconButton = toggle("Update the world icon", c.updateWorldIcon);
         userButton = toggle("One folder per account", c.saveScreenshotsByUsername);
@@ -118,6 +150,10 @@ final class SeamlessConfigScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+        if (colorOpen) {
+            colorOpen = false;
+            colorButton.setMessage(Component.literal(colorLabel()));
+        }
         int next = Math.clamp(scroll - (int) Math.signum(scrollY), 0, maxScroll());
         if (next != scroll) {
             scroll = next;
@@ -126,12 +162,36 @@ final class SeamlessConfigScreen extends Screen {
         return true;
     }
 
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (colorOpen && event.button() == 1 && colorButton.visible) {
+            int cell = swatchCell();
+            int st = swatchTop();
+            double x = event.x();
+            double y = event.y();
+            if (x >= left && x < left + SWATCH_COLS * cell && y >= st && y < st + SWATCH_ROWS * SWATCH_ROW_H) {
+                int col = (int) (x - left) / cell;
+                int row = (int) (y - st) / SWATCH_ROW_H;
+                int index = row * SWATCH_COLS + col;
+                if (index >= 0 && index < DyeColor.VALUES.size()) {
+                    loadingBarColor = DyeColor.VALUES.get(index);
+                    colorOpen = false;
+                    colorButton.setMessage(Component.literal(colorLabel()));
+                    return true;
+                }
+            }
+        }
+        return super.mouseClicked(event, doubleClick);
+    }
+
     private void fill(SeamlessConfig d) {
         timeBox.setValue(Integer.toString(d.time));
         fadeBox.setValue(Integer.toString(d.fade));
         cameraButton.setValue(d.disableCamera);
         loadingBarButton.setValue(d.showLoadingBar);
-        barColorButton.setValue(d.loadingBarColor);
+        loadingBarColor = d.loadingBarColor;
+        colorOpen = false;
+        colorButton.setMessage(Component.literal(colorLabel()));
         archiveButton.setValue(d.archiveScreenshots);
         iconButton.setValue(d.updateWorldIcon);
         userButton.setValue(d.saveScreenshotsByUsername);
@@ -153,12 +213,11 @@ final class SeamlessConfigScreen extends Screen {
         c.fade = Math.clamp(parse(fadeBox, old.fade), 0, SeamlessConfig.MAX_TICKS);
         c.disableCamera = cameraButton.getValue();
         c.showLoadingBar = loadingBarButton.getValue();
-        c.loadingBarColor = barColorButton.getValue();
+        c.loadingBarColor = loadingBarColor;
         c.archiveScreenshots = archiveButton.getValue();
         c.updateWorldIcon = iconButton.getValue();
         c.saveScreenshotsByUsername = userButton.getValue();
         c.defaultServerMode = serverModeButton.getValue();
-        // Keep locked fields and unused blacklist from the previous config (not edited here).
         c.blacklistedAddresses = new ArrayList<>(old.blacklistedAddresses);
         SeamlessConfig.set(c);
         SeamlessConfig.save();
@@ -212,5 +271,25 @@ final class SeamlessConfigScreen extends Screen {
         int notes = top + 28 + visibleRows * ROW + 2;
         g.text(font, "In config/rics_seamless_loading_screen.json", left, notes, GREY, false);
         g.text(font, "Per server mode: Edit Server.", left, notes + 11, GREY, false);
+
+        // Swatch of the chosen color on the Color button (notebook Tags Config style).
+        if (colorButton.visible) {
+            int sx = colorButton.getX() + 4;
+            int sy = colorButton.getY() + 4;
+            g.fill(sx, sy, sx + 10, sy + 10, 0xff000000);
+            g.fill(sx + 1, sy + 1, sx + 9, sy + 9, 0xff000000 | (loadingBarColor.getTextureDiffuseColor() & 0xffffff));
+        }
+        if (colorOpen && colorButton.visible) {
+            int cell = swatchCell();
+            int st = swatchTop();
+            for (int i = 0; i < 16; i++) {
+                int sx = left + i % SWATCH_COLS * cell;
+                int sy = st + i / SWATCH_COLS * SWATCH_ROW_H;
+                DyeColor dye = DyeColor.VALUES.get(i);
+                g.fill(sx - 1, sy - 1, sx + cell - 1, sy + 16, 0xff3c3c44);
+                g.fill(sx, sy, sx + cell - 2, sy + 15, 0xff000000 | (dye.getTextureDiffuseColor() & 0xffffff));
+                if (dye == loadingBarColor) g.outline(sx - 1, sy - 1, cell, 17, 0xffffffff);
+            }
+        }
     }
 }

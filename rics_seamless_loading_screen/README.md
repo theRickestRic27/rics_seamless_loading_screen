@@ -6,13 +6,13 @@
 
 > **Vibe coded.** This mod was written with AI coding assistants under the direction of theRickestRic27. It is tested as described in the test notes of this README and comes with no warranty (MIT License). Read the code before you trust it.
 
-When you leave a world or a server, the mod takes a screenshot of what you were looking at. The next time you join that world or server, the screenshot is shown behind the loading screens, and once the world is ready it fades out over the real world. Version 0.2.0 (alpha), mod id `rics_seamless_loading_screen`, client only.
+When you leave a world or a server, the mod takes a screenshot of what you were looking at. The next time you join that world or server, the screenshot is shown behind the loading screens, and once the world is ready it fades out over the real world. Version 0.2.1 (alpha), mod id `rics_seamless_loading_screen`, client only.
 
-Install: put `rics-seamless-loading-screen-0.2.0-fabric-26.3.jar` (from `releases/` in the workspace) into the `mods` folder of a Fabric client for Minecraft 26.3 with Fabric Loader 0.20.1 or newer, Fabric API and Java 25. Mod Menu is optional (it opens the config screen). Servers do not need the mod. The source is `releases/sources/rics-seamless-loading-screen-0.2.0-source.zip`.
+Install: put `rics-seamless-loading-screen-0.2.1-fabric-26.3.jar` (from `releases/` in the workspace) into the `mods` folder of a Fabric client for Minecraft 26.3 with Fabric Loader 0.20.1 or newer, Fabric API and Java 25. Mod Menu is optional (it opens the config screen). Servers do not need the mod. The source is `releases/sources/rics-seamless-loading-screen-0.2.1-source.zip`.
 
 ## How to use
 
-This section describes version 0.2.0. The mod adds no items, blocks or recipes and has no commands.
+This section describes version 0.2.1. The mod adds no items, blocks or recipes and has no commands.
 
 ### Leaving a world takes the screenshot
 
@@ -28,7 +28,7 @@ You can replace a file with your own picture. To keep your picture, set that ser
 
 ### Joining shows the screenshot
 
-When you join the same world or server again, the screenshot fills the screen from the start of the connection, through the loading screens, until the world is ready. While it is shown, the loading screen's own chunk map and the "Loading terrain" text are not drawn. A raid-style progress bar (notched boss bar, dye color, default red) can sit at the top; turn it off in the config if you want the screenshot alone. The vanilla loading screen is unchanged when there is no screenshot.
+When you join the same world or server again, the screenshot fills the screen from the start of the connection, through the loading screens, until the world is ready. While it is shown, the loading screen's own chunk map and the "Loading terrain" text are not drawn. A raid-style progress bar (notched boss bar, dye color, default red) can sit near the bottom with a 12 px margin; turn it off in the config if you want the screenshot alone. The bar color is one button that opens the 16 dye colors (same idea as the notebook Tags Config color button). The vanilla loading screen is unchanged when there is no screenshot.
 
 ![The screenshot of the world shown while the world loads, with the raid-style progress bar](docs/images/loading-screen.png)
 
@@ -54,7 +54,7 @@ There is one key binding, **Seamless Loading Screen config** (Options, Controls,
 
 Open the config from Mod Menu (the Configure button of Ric's Seamless Loading Screen) or with the key binding. Save writes the file and applies it at once, Defaults fills in the default values (without saving), Cancel closes without saving.
 
-![The config screen](docs/images/config-screen.png)
+![The config screen with the dye color grid open](docs/images/config-screen.png)
 
 The most useful options are the wait and fade durations and the loading progress bar. The full list is in the Config section below.
 
@@ -105,15 +105,15 @@ Dropped: the NeoForge build and the Bedrockify compatibility code.
 
 0.1.1 in game, by Ricardo (2026-12-11): singleplayer leave/rejoin, camera lock, ending the fade with a screen, window close, config screen (scroll, Save, Defaults, Cancel, blur and tint at the time), key binding, GUI scale 2. Multiplayer left untested for now.
 
-0.2.0 scripted client (2026-12-11): rejoin showed the red notched raid-style bar over the screenshot while `LevelLoadingScreen` was open; no mixin crash after the width-shadow fix. Config screen opens with the new fields.
+0.2.1 scripted client (2026-12-11): expandable 16-dye color grid; red notched bar at the bottom of the loading screenshot (12 px margin).
 
 Performance (from 0.1.0 scripted notes, still apply: no server code): integrated server about 0.15 ms/tick average with the mod; join decode 73 to 113 ms once; leave delay 83 to 142 ms; PNG write 420 to 600 ms on a worker.
 
-Not tested in 0.2.0 in game by Ricardo: the new progress bar and color options, the slimmed config (sound/blur/tint gone), multiplayer (deferred).
+Not tested in 0.2.1 in game by Ricardo: bottom bar, expandable color, slimmed config; multiplayer deferred.
 
 ## Developer notes
 
-Build: `.\gradlew.bat build` with `JAVA_HOME` pointing at a JDK 25 (Loom 1.19.7, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Gradle 9.8.2). Output: `build/libs/rics-seamless-loading-screen-0.2.0-fabric-26.3.jar`. Mod Menu is a compile-only dependency.
+Build: `.\gradlew.bat build` with `JAVA_HOME` pointing at a JDK 25 (Loom 1.19.7, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Gradle 9.8.2). Output: `build/libs/rics-seamless-loading-screen-0.2.1-fabric-26.3.jar`. Mod Menu is a compile-only dependency.
 
 Sources in `src/main/java/dev/rics/seamless_loading_screen/`:
 

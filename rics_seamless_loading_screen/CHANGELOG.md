@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-11)
+
+Progress bar moved to the bottom of the screen with the same 12 px margin it had at the top.
+Progress bar color is one expandable button showing the 16 dye swatches (notebook Tags Config style), not a cycle button (`gui-design-guidance.mdc` R2).
+
 ## 0.2.0 (2026-12-11)
 
 Raid-style loading progress bar (notched boss bar) while the screenshot is shown; color is one of the 16 dye colors (default red); on/off in the config (`showLoadingBar`, `loadingBarColor`).

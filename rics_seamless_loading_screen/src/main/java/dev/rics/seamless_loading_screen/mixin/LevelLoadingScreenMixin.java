@@ -54,6 +54,6 @@ abstract class LevelLoadingScreenMixin {
         if (!ScreenshotLoader.replacesBackground()) return;
         SeamlessConfig config = SeamlessConfig.get();
         if (!config.showLoadingBar) return;
-        LoadingProgressBar.draw(graphics, graphics.guiWidth(), smoothedProgress, config.loadingBarColor);
+        LoadingProgressBar.draw(graphics, graphics.guiWidth(), graphics.guiHeight(), smoothedProgress, config.loadingBarColor);
     }
 }
