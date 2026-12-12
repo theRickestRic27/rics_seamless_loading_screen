@@ -10,7 +10,7 @@ When you leave a world or a server, the mod takes a screenshot of what you were 
 
 Depends on **Ric's Common Lib** 0.1.0+ (`rics-common-lib-*-fabric-26.3.jar` in the same `mods` folder).
 
-Install: put `rics-seamless-loading-screen-0.2.5-fabric-26.3.jar` (from `releases/` in the workspace) into the `mods` folder of a Fabric client for Minecraft 26.3 with Fabric Loader 0.20.1 or newer, Fabric API and Java 25. Mod Menu is optional (it opens the config screen via the common lib). Servers do not need the mod. The source is `releases/sources/rics-seamless-loading-screen-0.2.5-source.zip`.
+Install: put `rics-seamless-loading-screen-0.2.5-fabric-26.3.jar` (from `releases/` in the workspace) into the `mods` folder of a Fabric client for Minecraft 26.3 with Fabric Loader 0.20.1 or newer, Fabric API and Java 25. Mod Menu is optional (Configure opens the config screen). Servers do not need the mod. The source is `releases/sources/rics-seamless-loading-screen-0.2.5-source.zip`.
 
 ## How to use
 
