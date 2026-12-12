@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-12-12)
+
+Multiplayer connect with a seamless screenshot: hide Logging in / status and Cancel; show raid bar at 0% (when the bar is on) with "Press Esc to cancel" above; Esc aborts like Cancel. Info text still shows when the loading bar is off. Local `LoadingProgressBar` mutable API ready to swap for Common Lib ProgressBar later.
+
 ## 0.2.5 (2026-12-12)
 
 Config panel height about 80 % of the screen (notes and Save at the bottom). Own Mod Menu entrypoint restored so Configure opens again (Common Lib provided factories alone did not).

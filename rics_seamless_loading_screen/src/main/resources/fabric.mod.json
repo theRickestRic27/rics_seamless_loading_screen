@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "rics_seamless_loading_screen",
   "name": "Ric's Seamless Loading Screen",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "description": "Takes a screenshot of the game when you leave a world or server, and shows it while you load back in, then fades it out over the world (fork of Seamless Loading Screen by Minenash, vibe coded)",
   "authors": [
     "Minenash"
