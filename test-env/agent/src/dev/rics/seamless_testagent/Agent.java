@@ -7,6 +7,7 @@ import java.nio.file.*;
 import java.util.*;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -157,7 +158,17 @@ public final class Agent implements ClientModInitializer {
                 if (screen != null) mc.gui.setScreen(screen);
             }
             case "keys" -> {
-                for (var k : mc.options.keyMappings) if (k.getName().contains("seamless")) log("KEY " + k.getName() + " = " + k.saveString() + " unbound=" + k.isUnbound());
+                for (var k : mc.options.keyMappings) if (k.getName().contains("seamless"))
+                    log("KEY " + k.getName() + " = " + k.saveString()
+                            + " unbound=" + k.isUnbound()
+                            + " category=" + k.getCategory().id()
+                            + " default=" + k.getDefaultKey());
+            }
+            case "pressconfig" -> {
+                KeyMapping k = KeyMapping.get("key.rics_seamless_loading_screen.config");
+                if (k == null) { log("PRESSCONFIG missing"); break; }
+                KeyMapping.click(k.getDefaultKey());
+                log("PRESSCONFIG " + k.saveString() + " unbound=" + k.isUnbound());
             }
             case "state" -> state();
             case "perf" -> {

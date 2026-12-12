@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (2026-12-11)
+
+Config open keybind defaults to numpad 4 (`KP_4`). Category is Ric's Seamless Loading Screen (not Miscellaneous). Label: Open Ric's Seamless Loading Screen config.
+
 ## 0.2.1 (2026-12-11)
 
 Progress bar moved to the bottom of the screen with the same 12 px margin it had at the top.

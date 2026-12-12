@@ -6,13 +6,13 @@
 
 > **Vibe coded.** This mod was written with AI coding assistants under the direction of theRickestRic27. It is tested as described in the test notes of this README and comes with no warranty (MIT License). Read the code before you trust it.
 
-When you leave a world or a server, the mod takes a screenshot of what you were looking at. The next time you join that world or server, the screenshot is shown behind the loading screens, and once the world is ready it fades out over the real world. Version 0.2.1 (alpha), mod id `rics_seamless_loading_screen`, client only.
+When you leave a world or a server, the mod takes a screenshot of what you were looking at. The next time you join that world or server, the screenshot is shown behind the loading screens, and once the world is ready it fades out over the real world. Version 0.2.2 (alpha), mod id `rics_seamless_loading_screen`, client only.
 
-Install: put `rics-seamless-loading-screen-0.2.1-fabric-26.3.jar` (from `releases/` in the workspace) into the `mods` folder of a Fabric client for Minecraft 26.3 with Fabric Loader 0.20.1 or newer, Fabric API and Java 25. Mod Menu is optional (it opens the config screen). Servers do not need the mod. The source is `releases/sources/rics-seamless-loading-screen-0.2.1-source.zip`.
+Install: put `rics-seamless-loading-screen-0.2.2-fabric-26.3.jar` (from `releases/` in the workspace) into the `mods` folder of a Fabric client for Minecraft 26.3 with Fabric Loader 0.20.1 or newer, Fabric API and Java 25. Mod Menu is optional (it opens the config screen). Servers do not need the mod. The source is `releases/sources/rics-seamless-loading-screen-0.2.2-source.zip`.
 
 ## How to use
 
-This section describes version 0.2.1. The mod adds no items, blocks or recipes and has no commands.
+This section describes version 0.2.2. The mod adds no items, blocks or recipes and has no commands.
 
 ### Leaving a world takes the screenshot
 
@@ -48,7 +48,7 @@ Servers you never set use "Default for servers" from the config (Enabled). Singl
 
 ### Controls
 
-There is one key binding, **Seamless Loading Screen config** (Options, Controls, Key Binds, Miscellaneous). It is not bound by default. Bind it to open the config screen anywhere.
+There is one key binding, **Open Ric's Seamless Loading Screen config** (Options, Controls, Key Binds, under Ric's Seamless Loading Screen). Default is numpad 4 (`KP_4`). Press it in game to open the config screen (the world does not pause). Rebind in Controls if you want.
 
 ### Config
 
@@ -92,7 +92,7 @@ Screenshots taken by the original Seamless Loading Screen keep working: the fold
 
 Ported from Minecraft 1.21.2 (Yarn names) to 26.3 (Mojang names, the new extract and render split of the GUI and the game renderer).  
 New config screen in the workspace style, without YACL.  
-The key binding is unbound by default.  
+Config key defaults to numpad 4 under the mod's own Controls category.  
 No "Loading terrain" chunk map or text over the screenshot; optional raid-style progress bar (dye color) instead of the vanilla loading bar.  
 Sound, blur, tint and capture resolution are locked to defaults for players. Blocked-server list is unused.  
 Fixed: the doubled screenshot path, "Default for servers" had no effect, a singleplayer world after a disabled server stayed disabled, the fade counted frames instead of ticks, and the wait time was not honored.  
@@ -107,13 +107,15 @@ Dropped: the NeoForge build and the Bedrockify compatibility code.
 
 0.2.1 scripted client (2026-12-11): expandable 16-dye color grid; red notched bar at the bottom of the loading screenshot (12 px margin).
 
+0.2.2 scripted client (2026-12-11): config key default KP_4; category Ric's Seamless Loading Screen; key opens the config screen.
+
 Performance (from 0.1.0 scripted notes, still apply: no server code): integrated server about 0.15 ms/tick average with the mod; join decode 73 to 113 ms once; leave delay 83 to 142 ms; PNG write 420 to 600 ms on a worker.
 
-Not tested in 0.2.1 in game by Ricardo: bottom bar, expandable color, slimmed config; multiplayer deferred.
+Not tested in game by Ricardo for 0.2.1/0.2.2: bottom bar, expandable color, slimmed config, KP_4 config key; multiplayer deferred.
 
 ## Developer notes
 
-Build: `.\gradlew.bat build` with `JAVA_HOME` pointing at a JDK 25 (Loom 1.19.7, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Gradle 9.8.2). Output: `build/libs/rics-seamless-loading-screen-0.2.1-fabric-26.3.jar`. Mod Menu is a compile-only dependency.
+Build: `.\gradlew.bat build` with `JAVA_HOME` pointing at a JDK 25 (Loom 1.19.7, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Gradle 9.8.2). Output: `build/libs/rics-seamless-loading-screen-0.2.2-fabric-26.3.jar`. Mod Menu is a compile-only dependency.
 
 Sources in `src/main/java/dev/rics/seamless_loading_screen/`:
 

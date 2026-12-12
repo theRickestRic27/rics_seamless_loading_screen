@@ -3,5 +3,6 @@
   "rics_seamless_loading_screen.displayMode.enabled": "Enabled",
   "rics_seamless_loading_screen.displayMode.freeze": "Custom / Freeze",
   "rics_seamless_loading_screen.displayMode.disabled": "Disabled",
-  "key.rics_seamless_loading_screen.config": "Seamless Loading Screen config"
+  "key.rics_seamless_loading_screen.config": "Open Ric's Seamless Loading Screen config",
+  "key.category.rics_seamless_loading_screen.main": "Ric's Seamless Loading Screen"
 }
