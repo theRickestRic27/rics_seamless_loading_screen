@@ -6,13 +6,15 @@
 
 > **Vibe coded.** This mod was written with AI coding assistants under the direction of theRickestRic27. It is tested as described in the test notes of this README and comes with no warranty (MIT License). Read the code before you trust it.
 
-When you leave a world or a server, the mod takes a screenshot of what you were looking at. The next time you join that world or server, the screenshot is shown behind the loading screens, and once the world is ready it fades out over the real world. Version 0.2.3 (alpha), mod id `rics_seamless_loading_screen`, client only.
+When you leave a world or a server, the mod takes a screenshot of what you were looking at. The next time you join that world or server, the screenshot is shown behind the loading screens, and once the world is ready it fades out over the real world. Version 0.2.4 (alpha), mod id `rics_seamless_loading_screen`, client only.
 
-Install: put `rics-seamless-loading-screen-0.2.3-fabric-26.3.jar` (from `releases/` in the workspace) into the `mods` folder of a Fabric client for Minecraft 26.3 with Fabric Loader 0.20.1 or newer, Fabric API and Java 25. Mod Menu is optional (it opens the config screen). Servers do not need the mod. The source is `releases/sources/rics-seamless-loading-screen-0.2.3-source.zip`.
+Depends on **Ric's Common Lib** 0.1.0+ (`rics-common-lib-*-fabric-26.3.jar` in the same `mods` folder).
+
+Install: put `rics-seamless-loading-screen-0.2.4-fabric-26.3.jar` (from `releases/` in the workspace) into the `mods` folder of a Fabric client for Minecraft 26.3 with Fabric Loader 0.20.1 or newer, Fabric API and Java 25. Mod Menu is optional (it opens the config screen via the common lib). Servers do not need the mod. The source is `releases/sources/rics-seamless-loading-screen-0.2.4-source.zip`.
 
 ## How to use
 
-This section describes version 0.2.3. The mod adds no items, blocks or recipes and has no commands.
+This section describes version 0.2.4. The mod adds no items, blocks or recipes and has no commands.
 
 ### Leaving a world takes the screenshot
 
@@ -48,7 +50,7 @@ Servers you never set use "Default for servers" from the config (Enabled). Singl
 
 ### Controls
 
-There is one key binding, **Open Ric's Seamless Loading Screen config** (Options, Controls, Key Binds, under Ric's Seamless Loading Screen). Default is Keypad 4 (SDL scancode 92). Press it in game to open the config screen (the world does not pause). Rebind in Controls if you want. If an older install left it unbound, the first launch of 0.2.3 resets it to Keypad 4.
+There is one key binding, **Open Ric's Seamless Loading Screen config** (Options, Controls, Key Binds, under Ric's Seamless Loading Screen). Default is Keypad 4 (SDL scancode 92). Press it in game to open the config screen (the world does not pause). Rebind in Controls if you want. If an older install left it unbound, the first launch of 0.2.4 resets it to Keypad 4.
 
 ### Config
 
@@ -111,19 +113,21 @@ Dropped: the NeoForge build and the Bedrockify compatibility code.
 
 0.2.3: capture uses native window size; draw covers the screen; config key uses SDL Keypad 4 (92) and migrates a saved unbound key.
 
+0.2.4: depends on Ric's Common Lib; `ConfigKeybinds` + shared `ConfigPanelLayout`; own Mod Menu class removed.
+
 Performance (from 0.1.0 scripted notes, still apply: no server code): integrated server about 0.15 ms/tick average with the mod; join decode 73 to 113 ms once; leave delay 83 to 142 ms; PNG write 420 to 600 ms on a worker.
 
-Not tested in game by Ricardo for 0.2.1–0.2.3: bottom bar, expandable color, slimmed config, Keypad 4, ultrawide full-screen cover; multiplayer deferred.
+Not tested in game by Ricardo for 0.2.1–0.2.4: bottom bar, expandable color, slimmed config, Keypad 4, ultrawide full-screen cover, Common Lib Mod Menu; multiplayer deferred.
 
 ## Developer notes
 
-Build: `.\gradlew.bat build` with `JAVA_HOME` pointing at a JDK 25 (Loom 1.19.7, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Gradle 9.8.2). Output: `build/libs/rics-seamless-loading-screen-0.2.3-fabric-26.3.jar`. Mod Menu is a compile-only dependency.
+Build: `.\gradlew.bat build` with `JAVA_HOME` pointing at a JDK 25 (Loom 1.19.7, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Gradle 9.8.2). Output: `build/libs/rics-seamless-loading-screen-0.2.4-fabric-26.3.jar`. Compile against `releases/rics-common-lib-0.1.0-fabric-26.3.jar`.
 
 Sources in `src/main/java/dev/rics/seamless_loading_screen/`:
 
-`SeamlessLoadingScreen` client entrypoint: config load, key binding, HUD layer for the fade, client tick.  
+`SeamlessLoadingScreen` client entrypoint: config load, `ConfigKeybinds.registerOpenConfig` (KP_4), HUD layer for the fade, client tick.  
 `SeamlessConfig` Gson config with clamping; locked defaults for sound, blur, tint and resolution.  
-`SeamlessConfigScreen` config screen; `SeamlessModMenu` Mod Menu entry.  
+`SeamlessConfigScreen` config screen (`ConfigPanelLayout` from Ric's Common Lib); Mod Menu via `ConfigKeybinds` in the lib.  
 `ScreenshotLoader` file paths, loading the texture, background replacement, fade overlay and state.  
 `LoadingProgressBar` raid-style bar (white boss-bar sprites tinted with a dye color, notched_10 overlay).  
 `LeaveCapture` delays a leave call, renders and copies the frame, saves the PNG, archive copy and world icon, then runs the leave call.  

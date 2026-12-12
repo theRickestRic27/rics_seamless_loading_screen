@@ -168,7 +168,21 @@ public final class Agent implements ClientModInitializer {
                 KeyMapping k = KeyMapping.get("key.rics_seamless_loading_screen.config");
                 if (k == null) { log("PRESSCONFIG missing"); break; }
                 KeyMapping.click(k.getDefaultKey());
-                log("PRESSCONFIG " + k.saveString() + " unbound=" + k.isUnbound());
+                int n = 0;
+                while (k.consumeClick()) n++;
+                log("PRESSCONFIG " + k.saveString() + " unbound=" + k.isUnbound() + " clicks=" + n);
+                if (n > 0) {
+                    Object fn = Class.forName("dev.rics.common_lib.client.ConfigKeybinds")
+                            .getMethod("screenFactory", String.class)
+                            .invoke(null, "rics_seamless_loading_screen");
+                    if (fn != null) {
+                        @SuppressWarnings("unchecked")
+                        java.util.function.Function<Screen, Screen> factory = (java.util.function.Function<Screen, Screen>) fn;
+                        Screen opened = factory.apply(mc.gui.screen());
+                        mc.gui.setScreen(opened);
+                        log("PRESSCONFIG opened " + opened.getClass().getName());
+                    }
+                }
             }
             case "state" -> state();
             case "perf" -> {

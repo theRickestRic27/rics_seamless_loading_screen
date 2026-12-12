@@ -19,6 +19,9 @@ Copy-Item "$shared\asset-index.txt", "$shared\main-class.txt" $client -Force
 Remove-Item "$client\mods\*.jar" -ErrorAction SilentlyContinue
 Copy-Item "$deps\fabric-api.jar" "$client\mods\fabric-api.jar" -Force
 Copy-Item "$deps\modmenu.jar" "$client\mods\modmenu.jar" -Force
+$common = Join-Path $root 'releases\rics-common-lib-0.1.0-fabric-26.3.jar'
+if (-not (Test-Path $common)) { throw "Missing $common (Ric's Common Lib required)" }
+Copy-Item $common "$client\mods\rics-common-lib.jar" -Force
 $jar = Get-ChildItem "$proj\build\libs" -Filter 'rics-seamless-loading-screen-*-fabric-26.3.jar' | Where-Object Name -notmatch 'sources' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 Copy-Item $jar.FullName "$client\mods\rics-seamless-loading-screen.jar" -Force
 if (-not (Test-Path "$client\saves\sp-test")) { Copy-Item "$shared\saves\sp-test" "$client\saves\sp-test" -Recurse }

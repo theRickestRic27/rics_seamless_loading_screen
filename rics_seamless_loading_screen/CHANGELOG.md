@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 (2026-12-11)
+
+Depends on Ric's Common Lib `>=0.1.0`. Config open key and Mod Menu factory use `ConfigKeybinds`; config panel uses shared `ConfigPanelLayout` (autosize). Own `SeamlessModMenu` removed.
+
 ## 0.2.3 (2026-12-11)
 
 Leave screenshots use the current window size (ultrawide keeps the full view). Drawing covers the whole screen (crop, no grey bars). Config key uses SDL Keypad 4 scancode 92 (26.3 is SDL, not GLFW 324); a previously saved unbound key is reset to Keypad 4 on first tick.
