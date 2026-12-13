@@ -127,11 +127,13 @@ Dropped: the NeoForge build and the Bedrockify compatibility code.
 
 0.3.1: fix ConnectScreen mixin (Join was broken); Esc on Screen.keyPressed; Common Lib ProgressBar (depends ≥1.1.0).
 
+0.3.2: loading bar moves in multiplayer (terrain chunk progress on remote servers; connect bar follows the login phase) instead of staying at 0%; with the loading bar Off, no bar is drawn at all; singleplayer and multiplayer use the same 182 px raid bar.
+
 Performance (from 0.1.0 scripted notes, still apply: no server code): integrated server about 0.15 ms/tick average with the mod; join decode 73 to 113 ms once; leave delay 83 to 142 ms; PNG write 420 to 600 ms on a worker.
 
 ## Developer notes
 
-Build: `.\gradlew.bat build` with `JAVA_HOME` pointing at a JDK 25 (Loom 1.19.7, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Gradle 9.8.2). Output: `build/libs/rics-seamless-loading-screen-0.3.1-fabric-26.3.jar`. Compile against `releases/rics-common-lib-1.1.0-fabric-26.3.jar`.
+Build: `.\gradlew.bat build` with `JAVA_HOME` pointing at a JDK 25 (Loom 1.19.7, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Gradle 9.8.2). Output: `build/libs/rics-seamless-loading-screen-0.3.2-fabric-26.3.jar`. Compile against `releases/rics-common-lib-1.1.0-fabric-26.3.jar`.
 
 Sources in `src/main/java/dev/rics/seamless_loading_screen/`:
 
@@ -143,7 +145,7 @@ Sources in `src/main/java/dev/rics/seamless_loading_screen/`:
 Common Lib `ProgressBar` for the raid-style loading bar and the connect Esc hint.  
 `LeaveCapture` delays a leave call, renders and copies the frame, saves the PNG, archive copy and world icon, then runs the leave call.  
 `DisplayMode`, `ServerDataExtension` per-server mode.  
-`mixin/` hooks: `MinecraftMixin`, `ClientCommonPacketListenerImplMixin`, `GameRendererMixin`, `ConnectScreenMixin`, `ScreenMixin`, `LevelLoadingScreenMixin` (fade start, hides chunk map and loading text, draws the raid bar when enabled), `GuiMixin`, `MouseHandlerMixin`, `OptionsMixin`, `ServerDataMixin`, `ManageServerScreenMixin`.
+`mixin/` hooks: `MinecraftMixin`, `ClientCommonPacketListenerImplMixin`, `ClientPacketListenerMixin`, `GameRendererMixin`, `ConnectScreenMixin`, `ScreenMixin`, `LevelLoadingScreenMixin` (fade start, hides chunk map, loading text and vanilla bar, draws the 182 px raid bar when enabled), `GuiMixin`, `MouseHandlerMixin`, `OptionsMixin`, `ServerDataMixin`, `ManageServerScreenMixin`.
 
 The icon is built with the workspace script `scripts/make-icon.ps1` from `docs/icon/framed-photo-16.png` (drawn for this fork), with `-ItemFraction 0.75` (item x24, a margin around the frame).
 

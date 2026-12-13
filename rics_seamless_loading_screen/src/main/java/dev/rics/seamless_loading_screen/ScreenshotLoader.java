@@ -57,6 +57,12 @@ public final class ScreenshotLoader {
     private static int fadeAge;
     private static int holdTicks;
     private static int fadeTicks;
+    // Remote servers send no stage progress (vanilla draws no bar there), so terrain progress is
+    // counted from chunk packets instead: 7x7 chunks around the player, the vanilla tracker's count.
+    private static final int EXPECTED_PLAYER_CHUNKS = 49;
+    private static boolean countingChunks;
+    private static int chunksSinceLevelStart;
+    private static float mpLoadProgress;
 
     private ScreenshotLoader() {}
 
@@ -70,6 +76,22 @@ public final class ScreenshotLoader {
 
     public static boolean isFading() {
         return fading;
+    }
+
+    /** New level load (login or dimension change): restart the chunk count behind the loading bar. */
+    public static void onWaitingForNewLevel() {
+        chunksSinceLevelStart = 0;
+        countingChunks = true;
+        mpLoadProgress = 0f;
+    }
+
+    public static void onLevelChunkReceived() {
+        if (countingChunks) chunksSinceLevelStart++;
+    }
+
+    /** Smoothed chunk-based progress for loads without server stage progress (remote servers). */
+    public static float mpLoadProgress() {
+        return mpLoadProgress;
     }
 
     public static boolean blurActive() {
@@ -167,6 +189,7 @@ public final class ScreenshotLoader {
                 || next instanceof DisconnectedScreen || next.getClass().getName().equals("com.mojang.realmsclient.RealmsMainScreen")) {
             replaceBackground = false;
             fadePending = false;
+            countingChunks = false;
             file = null;
             release();
         }
@@ -174,6 +197,7 @@ public final class ScreenshotLoader {
 
     /** Called when the level loading screen closes because the level is ready. */
     public static void onLevelReady() {
+        countingChunks = false;
         if (!fadePending || !loaded) return;
         fadePending = false;
         replaceBackground = false;
@@ -197,6 +221,10 @@ public final class ScreenshotLoader {
     }
 
     public static void tick() {
+        if (countingChunks) {
+            float target = Math.clamp(chunksSinceLevelStart / (float) EXPECTED_PLAYER_CHUNKS, 0f, 0.99f);
+            mpLoadProgress += (target - mpLoadProgress) * 0.2f;
+        }
         if (!fading) return;
         if (++fadeAge >= holdTicks + fadeTicks) endFade();
     }

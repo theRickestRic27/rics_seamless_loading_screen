@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 (2026-12-12)
+
+Loading bar fixes reported by Ric: the multiplayer terrain bar no longer sits empty (remote servers send no stage progress, so terrain progress is counted from chunk packets), the connect bar moves with the login phase instead of staying at 0%, with the loading bar Off nothing is drawn (the vanilla bar no longer leaks through), and singleplayer and multiplayer use the same 182 px raid bar.
+
+The 0.3.2 test build crashed on the connect screen (`hintBar` null): mixin field initializers do not run for ConnectScreen's private constructor, so the bar is now created lazily.
+
 ## 0.3.1 (2026-12-12)
 
 Fix: ConnectScreen mixin no longer injects into missing `keyPressed` (broke multiplayer Join). Esc abort lives on `Screen.keyPressed` with a ConnectScreen check. Uses Common Lib `ProgressBar` (`depends` ≥1.1.0); local `LoadingProgressBar` removed.
