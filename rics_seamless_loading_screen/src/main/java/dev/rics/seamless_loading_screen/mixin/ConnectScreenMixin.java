@@ -76,10 +76,14 @@ abstract class ConnectScreenMixin {
         SeamlessConfig config = SeamlessConfig.get();
         // Lazy: mixin field initializers do not run for ConnectScreen's private constructor.
         if (rics_seamless$hintBar == null) rics_seamless$hintBar = new ProgressBar();
+        // Drop the Esc hint as soon as the login reaches the joining phase, about a second before the
+        // terrain loading screen takes over (Ric, 2026-12-15).
+        String statusKey = status.getContents() instanceof TranslatableContents translatable ? translatable.getKey() : "";
+        boolean joining = statusKey.equals("connect.joining") || statusKey.equals("connect.transferring");
         rics_seamless$hintBar
                 .setProgress(rics_seamless$connectProgress())
                 .setColor(config.loadingBarColor)
-                .setInfo("Press Esc to cancel")
+                .setInfo(joining ? "" : "Press Esc to cancel")
                 .setDrawBar(config.showLoadingBar)
                 .draw(graphics, graphics.guiWidth(), graphics.guiHeight());
     }

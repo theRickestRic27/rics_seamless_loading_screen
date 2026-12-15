@@ -110,7 +110,8 @@ final class SeamlessConfigScreen extends Screen {
         noteLines.addAll(ConfigPanelLayout.wrap(font, hint, contentW));
         noteLines.addAll(ConfigPanelLayout.wrap(font, note1, contentW));
         noteLines.addAll(ConfigPanelLayout.wrap(font, note2, contentW));
-        buttonsY = top + metrics.contentH() - ConfigPanelLayout.BUTTON_HEIGHT;
+        // 10 px clear between the bottom buttons and the panel background edge (was 2 px).
+        buttonsY = top + metrics.contentH() - ConfigPanelLayout.BUTTON_HEIGHT - 8;
         noteY = buttonsY - ConfigPanelLayout.noteHeight(noteLines.size()) - 6;
         int listBottom = noteY - 4;
         visibleRows = Math.clamp((listBottom - (top + 28)) / ROW, 3, Math.max(3, ROW_LABELS.size()));

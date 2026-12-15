@@ -1,6 +1,7 @@
 # Gradle build outputs and caches
 .gradle/
 build/
+bin/
 out/
 .stage-*/
 

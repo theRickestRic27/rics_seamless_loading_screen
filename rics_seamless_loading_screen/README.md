@@ -6,15 +6,15 @@
 
 > **Vibe coded.** This mod was written with AI coding assistants under the direction of theRickestRic27. It is tested as described in the test notes of this README and comes with no warranty (MIT License). Read the code before you trust it.
 
-When you leave a world or a server, the mod takes a screenshot of what you were looking at. The next time you join that world or server, the screenshot is shown behind the loading screens, and once the world is ready it fades out over the real world. Version 0.3.1 (alpha), mod id `rics_seamless_loading_screen`, client only.
+When you leave a world or a server, the mod takes a screenshot of what you were looking at. The next time you join that world or server, the screenshot is shown behind the loading screens, and once the world is ready it fades out over the real world. Version 0.3.3 (alpha), mod id `rics_seamless_loading_screen`, client only.
 
 Depends on **Ric's Common Lib** 1.1.0+ (`rics-common-lib-*-fabric-26.3.jar` in the same `mods` folder).
 
-Install: put `rics-seamless-loading-screen-0.3.1-fabric-26.3.jar` (from `releases/` in the workspace) into the `mods` folder of a Fabric client for Minecraft 26.3 with Fabric Loader 0.20.1 or newer, Fabric API and Java 25. Mod Menu is optional (Configure opens the config screen). Servers do not need the mod. The source is `releases/sources/rics-seamless-loading-screen-0.3.1-source.zip`.
+Install: put `rics-seamless-loading-screen-0.3.3-fabric-26.3.jar` (from `releases/` in the workspace) into the `mods` folder of a Fabric client for Minecraft 26.3 with Fabric Loader 0.20.1 or newer, Fabric API and Java 25. Mod Menu is optional (Configure opens the config screen). Servers do not need the mod. The source is `releases/sources/rics-seamless-loading-screen-0.3.3-source.zip`.
 
 ## How to use
 
-This section describes version 0.3.1. The mod adds no items, blocks or recipes and has no commands.
+This section describes version 0.3.3. The mod adds no items, blocks or recipes and has no commands.
 
 ### Leaving a world takes the screenshot
 
@@ -62,7 +62,7 @@ The most useful options are the wait and fade durations and the loading progress
 
 ### Joining a server
 
-When a screenshot is shown behind the connect screen, Logging in and Cancel are hidden. A raid-style bar stays empty (if the loading bar is on) with Press Esc to cancel above it; Esc aborts the join. The hint still shows if the loading bar is Off.
+When a screenshot is shown behind the connect screen, Logging in and Cancel are hidden. A raid-style bar stays empty (if the loading bar is on) with Press Esc to cancel above it; Esc aborts the join. The hint still shows if the loading bar is Off. When the login reaches the joining phase, Press Esc to cancel disappears before the terrain loading screen takes over.
 
 ### Multiplayer notes
 
@@ -129,11 +129,13 @@ Dropped: the NeoForge build and the Bedrockify compatibility code.
 
 0.3.2: loading bar moves in multiplayer (terrain chunk progress on remote servers; connect bar follows the login phase) instead of staying at 0%; with the loading bar Off, no bar is drawn at all; singleplayer and multiplayer use the same 182 px raid bar.
 
+0.3.3: config screen bottom buttons sit 10 px above the panel bottom edge (was 2 px); the Press Esc to cancel hint on multiplayer connect disappears at the joining phase, before terrain loading.
+
 Performance (from 0.1.0 scripted notes, still apply: no server code): integrated server about 0.15 ms/tick average with the mod; join decode 73 to 113 ms once; leave delay 83 to 142 ms; PNG write 420 to 600 ms on a worker.
 
 ## Developer notes
 
-Build: `.\gradlew.bat build` with `JAVA_HOME` pointing at a JDK 25 (Loom 1.19.7, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Gradle 9.8.2). Output: `build/libs/rics-seamless-loading-screen-0.3.2-fabric-26.3.jar`. Compile against `releases/rics-common-lib-1.1.0-fabric-26.3.jar`.
+Build: `.\gradlew.bat build` with `JAVA_HOME` pointing at a JDK 25 (Loom 1.19.7, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Gradle 9.8.2). Output: `build/libs/rics-seamless-loading-screen-0.3.3-fabric-26.3.jar`. Compile against `releases/rics-common-lib-1.1.0-fabric-26.3.jar`.
 
 Sources in `src/main/java/dev/rics/seamless_loading_screen/`:
 

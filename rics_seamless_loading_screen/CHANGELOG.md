@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 (2026-12-15)
+
+PATCH: config screen Save / Defaults / Cancel row sits 10 px above the bottom edge of the panel background (was 2 px). The multiplayer connect hint "Press Esc to cancel" disappears as soon as the login enters the joining phase, before the terrain loading screen takes over.
+
 ## 0.3.2 (2026-12-12)
 
 Loading bar fixes reported by Ric: the multiplayer terrain bar no longer sits empty (remote servers send no stage progress, so terrain progress is counted from chunk packets), the connect bar moves with the login phase instead of staying at 0%, with the loading bar Off nothing is drawn (the vanilla bar no longer leaks through), and singleplayer and multiplayer use the same 182 px raid bar.
