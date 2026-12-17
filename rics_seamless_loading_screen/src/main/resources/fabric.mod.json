@@ -12,7 +12,8 @@
   ],
   "contact": {
     "homepage": "https://modrinth.com/mod/seamless-loading-screen",
-    "sources": "https://github.com/Minenash/Seamless-Loading-Screen"
+    "sources": "https://github.com/Minenash/Seamless-Loading-Screen",
+    "issues": "https://github.com/theRickestRic27/rics_seamless_loading_screen/issues"
   },
   "license": "MIT",
   "icon": "assets/rics_seamless_loading_screen/icon.png",

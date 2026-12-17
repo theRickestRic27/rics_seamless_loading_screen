@@ -4,7 +4,7 @@
 
 > **Fork.** This is a fork of **Seamless Loading Screen** by **Minenash**, updated to Minecraft 26.3. Original: https://modrinth.com/mod/seamless-loading-screen · Source: https://github.com/Minenash/Seamless-Loading-Screen · Original license: MIT. Based on original version 2.2.1. All original credit goes to Minenash. This fork is not affiliated with or endorsed by the original author.
 
-> **Vibe coded.** This mod was written with AI coding assistants under the direction of theRickestRic27. It is tested as described in the test notes of this README and comes with no warranty (MIT License). Read the code before you trust it.
+> **DISCLAIMER!: VIBE-CODED.** This mod was written with AI coding assistants under the direction of theRickestRic27. It is tested as described in the test notes of this README and comes with no warranty (MIT License). Read the code before you trust it.
 
 When you leave a world or a server, the mod takes a screenshot of what you were looking at. The next time you join that world or server, the screenshot is shown behind the loading screens, and once the world is ready it fades out over the real world. Version 0.3.3 (alpha), mod id `rics_seamless_loading_screen`, client only.
 
