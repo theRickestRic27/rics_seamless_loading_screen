@@ -83,7 +83,7 @@ abstract class ConnectScreenMixin {
         rics_seamless$hintBar
                 .setProgress(rics_seamless$connectProgress())
                 .setColor(config.loadingBarColor)
-                .setInfo(joining ? "" : "Press Esc to cancel")
+                .setInfo(joining ? "" : Component.translatable("rics_seamless_loading_screen.connect.press_esc").getString())
                 .setDrawBar(config.showLoadingBar)
                 .draw(graphics, graphics.guiWidth(), graphics.guiHeight());
     }

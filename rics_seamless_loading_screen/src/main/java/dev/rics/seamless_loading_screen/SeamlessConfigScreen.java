@@ -26,16 +26,17 @@ final class SeamlessConfigScreen extends Screen {
     private static final int SWATCH_ROWS = 2;
     private static final int SWATCH_COLS = 8;
     private static final int SWATCH_ROW_H = 17;
-    private static final List<String> ROW_LABELS = List.of(
-            "Wait before the fade (ticks)",
-            "Fade duration (ticks)",
-            "Lock camera while fading",
-            "Show loading progress bar",
-            "Progress bar color",
-            "Keep old screenshots (archive)",
-            "Update the world icon",
-            "One folder per account",
-            "Default for servers");
+    private static final String K = "rics_seamless_loading_screen.config.";
+    private static final List<String> ROW_KEYS = List.of(
+            K + "wait",
+            K + "fade",
+            K + "lock_camera",
+            K + "show_bar",
+            K + "bar_color",
+            K + "archive",
+            K + "world_icon",
+            K + "per_account",
+            K + "default_servers");
 
     private record Row(String label, AbstractWidget widget) {}
 
@@ -58,12 +59,16 @@ final class SeamlessConfigScreen extends Screen {
     private int buttonsY;
 
     SeamlessConfigScreen(Screen parent) {
-        super(Component.literal("Ric's Seamless Loading Screen"));
+        super(Component.translatable(K + "title"));
         this.parent = parent;
     }
 
+    private static String tr(String key) {
+        return Component.translatable(key).getString();
+    }
+
     private String colorLabel() {
-        String name = loadingBarColor.getName().replace('_', ' ');
+        String name = tr("color.minecraft." + loadingBarColor.getName());
         return name + (colorOpen ? " \u25b4" : " \u25be");
     }
 
@@ -89,16 +94,20 @@ final class SeamlessConfigScreen extends Screen {
         colorOpen = false;
         rows.clear();
 
-        int saveW = ConfigPanelLayout.buttonWidth(font, "Save");
-        int defW = ConfigPanelLayout.buttonWidth(font, "Defaults");
-        int cancelW = ConfigPanelLayout.buttonWidth(font, "Cancel");
+        List<String> rowLabels = ROW_KEYS.stream().map(SeamlessConfigScreen::tr).toList();
+        String save = tr(K + "save");
+        String defaults = tr(K + "defaults");
+        String cancel = tr(K + "cancel");
+        int saveW = ConfigPanelLayout.buttonWidth(font, save);
+        int defW = ConfigPanelLayout.buttonWidth(font, defaults);
+        int cancelW = ConfigPanelLayout.buttonWidth(font, cancel);
         int rowW = ConfigPanelLayout.rowWidth(saveW, defW, cancelW);
         int preferredW = ConfigPanelLayout.fitContentWidth(
-                font, ROW_LABELS, ConfigPanelLayout.INPUT_WIDTH, 8, ConfigPanelLayout.DEFAULT_CONTENT_WIDTH, rowW);
+                font, rowLabels, ConfigPanelLayout.INPUT_WIDTH, 8, ConfigPanelLayout.DEFAULT_CONTENT_WIDTH, rowW);
 
-        String note1 = "In config/rics_seamless_loading_screen.json";
-        String note2 = "Per server mode: Edit Server.";
-        String hint = "20 ticks = 1 second.";
+        String note1 = tr(K + "note_file");
+        String note2 = tr(K + "note_server");
+        String hint = tr(K + "hint");
 
         // Target ~80 % of the screen height; notes and Save row sit at the bottom of the panel.
         int preferredH = Math.max(200, (int) Math.floor(height * 0.80) - 2 * ConfigPanelLayout.PANEL_PAD_Y);
@@ -114,33 +123,33 @@ final class SeamlessConfigScreen extends Screen {
         buttonsY = top + metrics.contentH() - ConfigPanelLayout.BUTTON_HEIGHT - 8;
         noteY = buttonsY - ConfigPanelLayout.noteHeight(noteLines.size()) - 6;
         int listBottom = noteY - 4;
-        visibleRows = Math.clamp((listBottom - (top + 28)) / ROW, 3, Math.max(3, ROW_LABELS.size()));
+        visibleRows = Math.clamp((listBottom - (top + 28)) / ROW, 3, Math.max(3, ROW_KEYS.size()));
 
-        timeBox = number("Wait before the fade (ticks)", 4, c.time);
-        fadeBox = number("Fade duration (ticks)", 4, c.fade);
-        cameraButton = toggle("Lock camera while fading", c.disableCamera);
-        loadingBarButton = toggle("Show loading progress bar", c.showLoadingBar);
-        colorButton = add("Progress bar color", Button.builder(Component.literal(colorLabel()), b -> {
+        timeBox = number(rowLabels.get(0), 4, c.time);
+        fadeBox = number(rowLabels.get(1), 4, c.fade);
+        cameraButton = toggle(rowLabels.get(2), c.disableCamera);
+        loadingBarButton = toggle(rowLabels.get(3), c.showLoadingBar);
+        colorButton = add(rowLabels.get(4), Button.builder(Component.literal(colorLabel()), b -> {
             colorOpen = !colorOpen;
             colorButton.setMessage(Component.literal(colorLabel()));
         }).bounds(0, 0, Math.max(100, ConfigPanelLayout.INPUT_WIDTH + 30), 18).build());
-        archiveButton = toggle("Keep old screenshots (archive)", c.archiveScreenshots);
-        iconButton = toggle("Update the world icon", c.updateWorldIcon);
-        userButton = toggle("One folder per account", c.saveScreenshotsByUsername);
-        serverModeButton = add("Default for servers", CycleButton.builder(DisplayMode::label, c.defaultServerMode)
+        archiveButton = toggle(rowLabels.get(5), c.archiveScreenshots);
+        iconButton = toggle(rowLabels.get(6), c.updateWorldIcon);
+        userButton = toggle(rowLabels.get(7), c.saveScreenshotsByUsername);
+        serverModeButton = add(rowLabels.get(8), CycleButton.builder(DisplayMode::label, c.defaultServerMode)
                 .withValues(DisplayMode.values()).displayOnlyValue()
-                .create(0, 0, Math.max(100, ConfigPanelLayout.INPUT_WIDTH + 30), 18, Component.literal("Default for servers")));
+                .create(0, 0, Math.max(100, ConfigPanelLayout.INPUT_WIDTH + 30), 18, Component.literal(rowLabels.get(8))));
 
         scroll = Math.clamp(scroll, 0, maxScroll());
         layoutRows();
         int x = left;
-        addRenderableWidget(Button.builder(Component.literal("Save"), b -> save())
+        addRenderableWidget(Button.builder(Component.literal(save), b -> save())
                 .bounds(x, buttonsY, saveW, ConfigPanelLayout.BUTTON_HEIGHT).build());
         x += saveW + 10;
-        addRenderableWidget(Button.builder(Component.literal("Defaults"), b -> fill(SeamlessConfig.defaults()))
+        addRenderableWidget(Button.builder(Component.literal(defaults), b -> fill(SeamlessConfig.defaults()))
                 .bounds(x, buttonsY, defW, ConfigPanelLayout.BUTTON_HEIGHT).build());
         x += defW + 10;
-        addRenderableWidget(Button.builder(Component.literal("Cancel"), b -> onClose())
+        addRenderableWidget(Button.builder(Component.literal(cancel), b -> onClose())
                 .bounds(x, buttonsY, cancelW, ConfigPanelLayout.BUTTON_HEIGHT).build());
     }
 
@@ -295,7 +304,7 @@ final class SeamlessConfigScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         super.extractRenderState(g, mouseX, mouseY, delta);
-        g.text(font, "Ric's Seamless Loading Screen configuration", left, top, 0xffffdf77, false);
+        g.text(font, tr(K + "heading"), left, top, 0xffffdf77, false);
         for (int i = 0; i < visibleRows && scroll + i < rows.size(); i++) {
             Row row = rows.get(scroll + i);
             g.text(font, row.label(), left, top + 33 + i * ROW, 0xffffffff, false);

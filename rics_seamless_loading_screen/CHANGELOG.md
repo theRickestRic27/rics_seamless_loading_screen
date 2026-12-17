@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0 (2026-12-17)
+
+Version 1.0.0 declared by Ric for the Modrinth store release (replaces 0.3.3 on the store line). Adds Spanish translations for all 21 `es_*` locale codes Minecraft 26.3 offers (`es_es` base copied to every `es_*`); config screen labels, buttons, notes, dye color names and the multiplayer "Press Escape to cancel" hint now use language keys instead of hard-coded English. Includes the 0.3.3 fixes.
+
 ## 0.3.3 (2026-12-15)
 
 PATCH: config screen Save / Defaults / Cancel row sits 10 px above the bottom edge of the panel background (was 2 px). The multiplayer connect hint "Press Esc to cancel" disappears as soon as the login enters the joining phase, before the terrain loading screen takes over.
